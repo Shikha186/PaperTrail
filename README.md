@@ -83,7 +83,7 @@ I used Claude for planning, assistance in writing code, UI styling, debugging.
 
 
 ## 🎥 Demo Video
-[Watch the demo video](<[drive link](https://drive.google.com/file/d/1r6AX1iXfVpuyUasywYLPwPl2WxSBlsmY/view?usp=sharing)>)
+[▶️ Watch the demo video](https://drive.google.com/file/d/1r6AX1iXfVpuyUasywYLPwPl2WxSBlsmY/view?usp=sharing)
 
 ## 📸 Screenshots
 **Order list**
