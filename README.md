@@ -83,7 +83,7 @@ I used Claude for planning, assistance in writing code, UI styling, debugging.
 
 
 ## 🎥 Demo Video
-<video controls src="PaperTrail_video.mp4" title="Title"></video>
+[Watch the demo video](<PaperTrail_video.mp4>)
 
 ## 📸 Screenshots
 **Order list**
