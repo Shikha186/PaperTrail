@@ -37,6 +37,15 @@ export default function TeamPage() {
 
   return (
     <>
+    <div className="stats">
+        {[["", "All orders"], ["LATE", "Late"], ["AT_RISK", "At risk"]].map(([value, text]) => (
+        <button key={text} className={flag === value ? "stat active" : "stat"}
+            onClick={() => { setFlag(value); setStage(""); setTopOnly(false); }}>
+            <b>{orders.filter((o) => !value || o.flag === value).length}</b>
+            {text}
+        </button>
+    ))}
+    </div>
       <Filters name={name} stage={stage} flag={flag}
         setName={setName} setStage={setStage} setFlag={setFlag} />
       <button onClick={() => setTopOnly(!topOnly)}>

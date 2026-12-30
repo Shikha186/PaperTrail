@@ -23,7 +23,7 @@ export default function StatusPage() {
         <input placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <button onClick={check}>Check</button>
       </div>
-      <p>{result}</p>
+      <p className="result">{result}</p>
     </div>
   );
 }

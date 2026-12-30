@@ -73,7 +73,9 @@ app.post("/api/status", (req, res) => {
   const due = dueDate(o);
   res.json({
     reference: o.reference,
-    message: WORDS[o.stage],
+    message: WORDS[o.stage] + (due < TODAY && o.stage !== "DELIVERED"
+  ? " It is taking longer than expected. We are sorry for the delay."
+  : ""),
     expected: o.stage === "DELIVERED" || o.stage === "ON_HOLD" || due < TODAY ? null : due,
   });
 });
