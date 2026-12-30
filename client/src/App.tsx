@@ -2,6 +2,7 @@ import { useState } from "react";
 import TeamPage from "./components/TeamPage";
 import StatusPage from "./components/StatusPage";
 
+
 export default function App() {
   const [page, setPage] = useState("team");
   return (

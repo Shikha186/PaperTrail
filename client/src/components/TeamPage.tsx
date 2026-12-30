@@ -10,6 +10,7 @@ export default function TeamPage() {
   const [flag, setFlag] = useState("");
   const [name, setName] = useState("");
   const [history, setHistory] = useState<{ ref: string; rows: Entry[] }>();
+  const [topOnly, setTopOnly] = useState(false);
 
   const load = () => api("/api/orders").then(setOrders).catch((e) => alert(e.message));
   useEffect(() => { load(); }, []);
@@ -30,13 +31,17 @@ export default function TeamPage() {
     setHistory({ ref, rows: await api(`/api/orders/${ref}/history`) });
   }
 
-  const shown = orders.filter(
-    (o) => (!stage || o.stage === stage) && (!flag || o.flag === flag));
+  const shown = topOnly
+  ? orders.filter((o) => o.rank > 0).sort((a, b) => a.rank - b.rank)
+  : orders.filter((o) => (!stage || o.stage === stage) && (!flag || o.flag === flag));
 
   return (
     <>
       <Filters name={name} stage={stage} flag={flag}
         setName={setName} setStage={setStage} setFlag={setFlag} />
+      <button onClick={() => setTopOnly(!topOnly)}>
+            {topOnly ? "Show all orders" : "Which 10 today?"}
+      </button>
       {history && (
         <HistoryCard reference={history.ref} rows={history.rows}
           onClose={() => setHistory(undefined)} />

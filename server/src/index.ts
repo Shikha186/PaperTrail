@@ -2,6 +2,7 @@ import express from "express";
 import { db } from "./db";
 import { TODAY, addWorkingDays, getFlag } from "./dates";
 import { applyMove } from "./rules";
+import { topTen } from "./priority";
 
 const TARGETS: Record<string, number> = { POLICE_CERT: 10, APOSTILLE: 7, FINGERPRINT: 3 };
 const WORDS: Record<string, string> = {
@@ -21,11 +22,13 @@ const find = (ref: string) =>
 const dueDate = (o: any) => addWorkingDays(o.receivedOn, TARGETS[o.service]);
 
 app.get("/api/orders", (_req, res) => {
-  const rows = db.prepare("SELECT * FROM orders").all() as any[];
+  const rows = (db.prepare("SELECT * FROM orders").all() as any[])
+    .map((o) => ({ ...o, due: dueDate(o) }));
+  const top = topTen(rows);
   res.json(rows.map((o) => ({
     ...o,
-    due: dueDate(o),
-    flag: getFlag(dueDate(o), o.stage),
+    flag: getFlag(o.due, o.stage),
+    rank: top.indexOf(o.reference) + 1, // 0 = not in the top 10
     possibleDuplicate: rows.some((x) => x.reference !== o.reference &&
       x.email === o.email && x.service === o.service),
   })));

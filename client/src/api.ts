@@ -2,6 +2,7 @@ export type Order = {
   reference: string; customerName: string; service: string; stage: string;
   due: string; flag: string; neededBy: string | null;
   holdReason: string | null; possibleDuplicate: boolean;
+  rank: number;
 };
 export type Entry = { id: number; change: string; changedBy: string; changedAt: string };
 
