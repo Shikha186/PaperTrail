@@ -16,3 +16,4 @@ export function topTen(orders: Item[]): string[] {
     .slice(0, 10)
     .map((o) => o.reference);
 }
+
