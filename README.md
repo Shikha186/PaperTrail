@@ -80,3 +80,17 @@ I used Claude for planning, assistance in writing code, UI styling, debugging.
 - Not hosted
 
 **Time spent:** 3 hours 30 minutes
+
+
+## 🎥 Demo Video
+<video controls src="PaperTrail_video.mp4" title="Title"></video>
+
+## 📸 Screenshots
+**Order list**
+![Team page](<Screenshot 2026-12-30 124031.png>)
+
+**Which 10 today?**
+![Which 10 today list after filtering](<Screenshot 2026-12-30 124009.png>)
+
+**Customer status page**
+![Customer status page](<Screenshot 2026-12-30 123710.png>)
